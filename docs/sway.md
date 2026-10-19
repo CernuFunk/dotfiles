@@ -22,7 +22,7 @@ Configurazione valida solo per il sistema Artix. Su Arch il desktop è KDE.
 
 ```sh
 sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnotify \
-               swayidle swaylock xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+               swaylock xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 ```
 
 ## Portal e screen sharing
@@ -35,10 +35,10 @@ sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnoti
 - Verifica: condivisione schermo da Chrome/Slack, oppure
   `busctl --user tree org.freedesktop.portal.Desktop`.
 
-## Idle e blocco schermo
+## Blocco schermo
 
-- Lock (`swaylock`) dopo 5 minuti, monitor spenti dopo 10, lock prima della sospensione.
-- `$mod+Escape` blocca manualmente.
+- Nessun lock automatico per inattività (scelta voluta, niente swayidle).
+- `$mod+Escape` blocca manualmente con `swaylock`.
 
 ## Scorciatoie aggiunte rispetto al default
 
