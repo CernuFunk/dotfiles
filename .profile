@@ -2,9 +2,12 @@
 
 if [ -z $DISPLAY ] && [ "$(tty)" = "/dev/tty1" ]; then
     export _JAVA_AWT_WM_NONREPARENTING=1
-    # aggiunto -d > sway.log 2>&1 per problema di tastiera non funzionante
-    # da capire se deve rimanere oppure no
-    exec sway -d >sway.log 2>&1
+    # Necessari a xdg-desktop-portal per scegliere sway-portals.conf (backend wlr)
+    export XDG_CURRENT_DESKTOP=sway
+    export XDG_SESSION_TYPE=wayland
+    # Log su file mantenuto; rimosso -d (debug) introdotto per un vecchio
+    # problema di tastiera. Se si ripresenta, rimettere: exec sway -d
+    exec sway >sway.log 2>&1
 fi
 export VOLTA_HOME="$HOME/.volta"
 export PATH="$VOLTA_HOME/bin:$PATH"

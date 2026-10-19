@@ -251,6 +251,19 @@ for_window [title="Picture in Picture"] floating enable, move position 877 450, 
 
 include /etc/sway/config.d/*
 
+# Esporta l'ambiente Wayland nel bus di sessione: senza questo i portal
+# (screen sharing, file chooser) non vedono WAYLAND_DISPLAY/XDG_CURRENT_DESKTOP.
+# Su OpenRC non c'è systemd, quindi niente --systemd.
+exec dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+
+# Blocco schermo: lock dopo 5 min, schermo spento dopo 10, lock prima della sospensione
+set $lock swaylock -f -c 000000
+exec swayidle -w \
+    timeout 300 '$lock' \
+    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep '$lock'
+bindsym $mod+Escape exec $lock
+
 # Mako notification start
 exec mako
 
