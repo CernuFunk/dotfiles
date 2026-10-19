@@ -1,0 +1,47 @@
+# Desktop Sway (Artix Linux + OpenRC)
+
+Configurazione valida solo per il sistema Artix. Su Arch il desktop è KDE.
+
+## File
+
+| Repo | Destinazione (symlink) |
+|------|------------------------|
+| `sway/config` | `~/.config/sway/config` |
+| `waybar/config`, `waybar/style.css` | `~/.config/waybar/` |
+| `mako/config` | `~/.config/mako/config` |
+| `scripts/screenshot-notify` | `~/.local/bin/screenshot-notify` |
+| `.profile` | `~/.profile` |
+
+## Avvio
+
+`.profile` avvia sway al login su `tty1` (niente display manager), esportando
+`XDG_CURRENT_DESKTOP=sway` e `XDG_SESSION_TYPE=wayland`. L'output va in `~/sway.log`
+(sovrascritto ad ogni login).
+
+## Pacchetti richiesti
+
+```sh
+sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnotify \
+               swayidle swaylock xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+```
+
+## Portal e screen sharing
+
+- Il bus di sessione dbus, pipewire e wireplumber girano come servizi utente OpenRC.
+- sway esegue `dbus-update-activation-environment` all'avvio per passare
+  `WAYLAND_DISPLAY`/`XDG_CURRENT_DESKTOP` ai servizi attivati via dbus.
+- `/usr/share/xdg-desktop-portal/sway-portals.conf` (fornito da sway) usa `wlr` per
+  ScreenCast/Screenshot e `gtk` per il resto: serve `xdg-desktop-portal-wlr` installato.
+- Verifica: condivisione schermo da Chrome/Slack, oppure
+  `busctl --user tree org.freedesktop.portal.Desktop`.
+
+## Idle e blocco schermo
+
+- Lock (`swaylock`) dopo 5 minuti, monitor spenti dopo 10, lock prima della sospensione.
+- `$mod+Escape` blocca manualmente.
+
+## Scorciatoie aggiunte rispetto al default
+
+- `$mod+d` / `$mod+m` → fuzzel
+- `$mod+Shift+s` → screenshot di un'area (salvato in `~/Pictures/Screenshots`, path negli appunti)
+- `$mod+Escape` → lock
