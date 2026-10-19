@@ -1,7 +1,7 @@
 {
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["cpu", "clock", "memory"],
-    "modules-right": ["tray", "custom/onedrive", "pulseaudio", "temperature", "battery", "network", "custom/power", "custom/menu"],
+    "modules-right": ["tray", "pulseaudio", "temperature", "battery", "network", "custom/power"],
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
     },
@@ -13,7 +13,7 @@
                    "2": "",
                    "3": "",
                },
-        "persistent_workspaces": {
+        "persistent-workspaces": {
             "1": [],
 	    "2": [],
 	    "3": []
@@ -24,7 +24,7 @@
         "format-ethernet": "{ifname} ",
         "format-disconnected": "", 
         "max-length": 50,
-        "on-click": "kitty -e 'nmtui'"
+        "on-click": "alacritty -e nmtui"
     },
     "idle_inhibitor": {
         "format": "{icon}",
