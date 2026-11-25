@@ -22,8 +22,17 @@ Configurazione valida solo per il sistema Artix. Su Arch il desktop è KDE.
 
 ```sh
 sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnotify \
-               swaylock xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+               swaylock xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
+               polkit-gnome
 ```
+
+## Autenticazione polkit
+
+- Sway non avvia un agente polkit da solo (KDE invece usa `polkit-kde-agent`).
+- `sway/config` lancia `polkit-gnome-authentication-agent-1` all'avvio.
+- Senza agente, `pkexec` e gli installer grafici falliscono con errore 127
+  ("no polkit authentication agent") invece di chiedere la password.
+- Verifica: `pgrep -af polkit-gnome` deve mostrare l'agente in esecuzione.
 
 ## Portal e screen sharing
 
