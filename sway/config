@@ -260,6 +260,10 @@ exec dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CUR
 set $lock swaylock -f -c 000000
 bindsym $mod+Escape exec $lock
 
+# Agente polkit: senza questo pkexec (installer grafici, GUI che chiedono root)
+# fallisce con errore 127 perché nessuno mostra il prompt della password.
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+
 # Mako notification start
 exec mako
 
