@@ -1,10 +1,8 @@
 # Config globale mise (condivisa Arch/Artix) -> ~/.config/mise/config.toml
-# Sostituisce Volta: runtime di default + CLI npm globali.
+# Sostituisce Volta: runtime di default.
 
 [tools]
 node = "22"
-"npm:vercel" = "latest"
-"npm:@shopify/cli" = "latest"
 
 [settings]
 # Legge .nvmrc / .node-version e il campo "packageManager" di package.json
