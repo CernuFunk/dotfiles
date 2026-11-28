@@ -2,7 +2,7 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="/home/funos/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 #source $HOME/.zshenv load a random theme each time oh-my-zsh is loaded, in which case,
@@ -75,6 +75,11 @@ plugins=(git pipenv python ruby rbenv docker docker-compose
         git-flow-completion bundler flutter minikube npm yarn poetry 
         rsync rust yarn)
 
+# Config specifica per distro (arch / artix), letta da /etc/os-release.
+# Caricata prima di oh-my-zsh così può estendere plugins=(...) con plugins+=(...)
+DOTFILES_DISTRO=$(. /etc/os-release && echo $ID)
+[[ -f ~/dotfiles/zsh/$DOTFILES_DISTRO.zsh ]] && source ~/dotfiles/zsh/$DOTFILES_DISTRO.zsh
+
 source $ZSH/oh-my-zsh.sh
 
 # Ruby Rbenv init script
@@ -108,7 +113,6 @@ source $ZSH/custom/.zshenv
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
-export PATH=$PATH:/opt/rocm/bin
 
 # mise (runtime manager, sostituisce Volta) - deve restare in fondo
 eval "$(mise activate zsh)"
