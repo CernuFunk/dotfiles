@@ -1,0 +1,12 @@
+# Config globale mise (condivisa Arch/Artix) -> ~/.config/mise/config.toml
+# Sostituisce Volta: runtime di default + CLI npm globali.
+
+[tools]
+node = "22"
+"npm:vercel" = "latest"
+"npm:@shopify/cli" = "latest"
+
+[settings]
+# Legge .nvmrc / .node-version e il campo "packageManager" di package.json
+# (yarn/pnpm). NB: il campo "volta" di package.json NON viene letto.
+idiomatic_version_file_enable_tools = ["node", "yarn", "pnpm"]
