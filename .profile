@@ -1,3 +1,7 @@
+# mise: shims per shell non interattive e per la sessione grafica
+# (le shell zsh interattive usano `mise activate` in ~/.zshrc)
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
 # Script per far partire sway alla login
 
 if [ -z $DISPLAY ] && [ "$(tty)" = "/dev/tty1" ]; then
@@ -9,8 +13,6 @@ if [ -z $DISPLAY ] && [ "$(tty)" = "/dev/tty1" ]; then
     # problema di tastiera. Se si ripresenta, rimettere: exec sway -d
     exec sway >sway.log 2>&1
 fi
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
