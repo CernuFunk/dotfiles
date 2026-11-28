@@ -17,7 +17,7 @@ mise install
 
 ## Attivazione shell
 
-- **zsh interattiva** (`~/.zshrc`, in fondo): `eval "$(mise activate zsh)"` —
+- **zsh interattiva** (`.zshrc`, in fondo): `eval "$(mise activate zsh)"` —
   cambia versione entrando nelle directory dei progetti.
 - **login / sessione grafica** (`.profile`, in testa): shims in
   `~/.local/share/mise/shims` nel `PATH`, così anche app avviate da sway/KDE
