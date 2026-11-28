@@ -40,7 +40,8 @@ echo 20.18.0 > .node-version
 
 ## CLI globali
 
-Al posto di `volta install <pkg>` si usa il backend npm:
+Nessuna CLI npm globale di default (vercel e shopify rimossi: si usano per
+progetto con `npx`/`pnpm dlx`). Se serve, al posto di `volta install <pkg>`:
 
 ```sh
 mise use -g npm:<pacchetto>   # aggiorna mise/config.toml
@@ -48,4 +49,4 @@ mise use -g npm:<pacchetto>   # aggiorna mise/config.toml
 
 ## Pulizia Volta
 
-Dopo aver verificato che tutto funzioni: `rm -rf ~/.volta`.
+`~/.volta` rimosso il 2026-11-28 su Artix. Sull'altra macchina: `rm -rf ~/.volta`.
