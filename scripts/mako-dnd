@@ -1,0 +1,17 @@
+#!/bin/sh
+# Stato/toggle della modalità "non disturbare" di mako per waybar.
+#   mako-dnd          -> JSON per il modulo custom/dnd (testo vuoto = modulo nascosto)
+#   mako-dnd toggle   -> attiva/disattiva dnd e aggiorna waybar (segnale RTMIN+8)
+case "$1" in
+    toggle)
+        makoctl mode -t dnd >/dev/null
+        pkill -RTMIN+8 -x waybar
+        ;;
+    *)
+        if makoctl mode | grep -qx dnd; then
+            printf '{"text":"\xef\x87\xb6","class":"dnd","tooltip":"Non disturbare attivo (clic per disattivare)"}\n'
+        else
+            printf '{"text":""}\n'
+        fi
+        ;;
+esac

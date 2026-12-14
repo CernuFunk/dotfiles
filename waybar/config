@@ -1,7 +1,7 @@
 {
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["cpu", "clock", "memory"],
-    "modules-right": ["tray", "pulseaudio", "temperature", "battery", "network", "custom/power"],
+    "modules-right": ["custom/dnd", "tray", "pulseaudio", "temperature", "battery", "network", "custom/power"],
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
     },
@@ -99,6 +99,13 @@
     //     "escape": true,
     //     "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
     // },
+	"custom/dnd": {
+		"exec": "~/.local/bin/mako-dnd",
+		"return-type": "json",
+		"interval": 30,
+		"signal": 8,
+		"on-click": "~/.local/bin/mako-dnd toggle"
+	},
 	"custom/power": {
 		"format": "",
 		"on-click": "swaynag -t warning -m 'Power Menu Options' -b 'Logout' 'swaymsg exit' -b 'Restart' 'loginctl reboot' -b 'Shutdown'  'loginctl poweroff' --background=#005566 --button-background=#009999 --button-border=#002b33 --border-bottom=#002b33"
