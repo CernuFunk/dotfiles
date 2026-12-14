@@ -9,6 +9,10 @@ if [ -z $DISPLAY ] && [ "$(tty)" = "/dev/tty1" ]; then
     # Necessari a xdg-desktop-portal per scegliere sway-portals.conf (backend wlr)
     export XDG_CURRENT_DESKTOP=sway
     export XDG_SESSION_TYPE=wayland
+    # Il dbus-daemon di sessione è avviato a parte (OpenRC) ma l'indirizzo non
+    # viene esportato: senza, Brave/Chromium non trova mako e disegna le
+    # notifiche in finestre proprie che sway mette in tiling.
+    [ -S "$XDG_RUNTIME_DIR/bus" ] && export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
     # Log su file mantenuto; rimosso -d (debug) introdotto per un vecchio
     # problema di tastiera. Se si ripresenta, rimettere: exec sway -d
     exec sway >sway.log 2>&1
