@@ -44,6 +44,16 @@ sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnoti
 - Verifica: condivisione schermo da Chrome/Slack, oppure
   `busctl --user tree org.freedesktop.portal.Desktop`.
 
+## Notifiche (mako) e DBUS_SESSION_BUS_ADDRESS
+
+- Il dbus-daemon di sessione (OpenRC) ascolta su `$XDG_RUNTIME_DIR/bus` ma nessuno
+  esporta `DBUS_SESSION_BUS_ADDRESS`: `.profile` lo esporta prima di `exec sway`.
+- GLib (`notify-send`, `gdbus`) trova il bus anche senza variabile; Chromium/Brave no:
+  senza, disegnano le notifiche in una finestra propria (app_id e titolo vuoti) che
+  sway mette in tiling.
+- Verifica: `tr '\0' '\n' < /proc/$(pgrep -xo brave)/environ | grep DBUS` e una
+  `new Notification("Test")` dalla console di Brave deve comparire in mako.
+
 ## Blocco schermo
 
 - Nessun lock automatico per inattività (scelta voluta, niente swayidle).
