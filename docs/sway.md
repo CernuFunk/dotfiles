@@ -10,6 +10,7 @@ Configurazione valida solo per il sistema Artix. Su Arch il desktop è KDE.
 | `waybar/config`, `waybar/style.css` | `~/.config/waybar/` |
 | `mako/config` | `~/.config/mako/config` |
 | `scripts/screenshot-notify` | `~/.local/bin/screenshot-notify` |
+| `scripts/mako-dnd` | `~/.local/bin/mako-dnd` |
 | `.profile` | `~/.profile` |
 
 ## Avvio
@@ -56,6 +57,9 @@ sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnoti
 - Stile di `mako/config` allineato a waybar (petrolio scuro, accenti teal), icone
   Papirus, font Adwaita Sans. Nel `format` i `%` letterali vanno scritti `%%`.
 - Modalità `dnd` (`invisible=1`): le notifiche arrivano ma non vengono mostrate.
+- `scripts/mako-dnd` fa il toggle e notifica waybar con `RTMIN+8`; il modulo
+  `custom/dnd` mostra una campanella barrata gialla solo quando dnd è attivo
+  (clic per disattivare).
 
 ## Blocco schermo
 
@@ -67,5 +71,5 @@ sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnoti
 - `$mod+d` / `$mod+m` → fuzzel
 - `$mod+Shift+s` → screenshot di un'area (salvato in `~/Pictures/Screenshots`, path negli appunti)
 - `$mod+Escape` → lock
-- `$mod+n` → toggle "non disturbare" di mako (`makoctl mode -t dnd`)
+- `$mod+n` → toggle "non disturbare" di mako (`mako-dnd toggle`)
 - `$mod+Shift+n` → chiude tutte le notifiche
