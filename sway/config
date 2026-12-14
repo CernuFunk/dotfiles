@@ -270,3 +270,7 @@ exec mako
 
 # Screenshot with notification and clipboard copy
 bindsym $mod+Shift+s exec ~/.local/bin/screenshot-notify
+
+# Notifiche (mako): toggle non disturbare / chiudi tutte
+bindsym $mod+n exec makoctl mode -t dnd
+bindsym $mod+Shift+n exec makoctl dismiss -a
