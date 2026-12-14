@@ -53,6 +53,9 @@ sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnoti
   sway mette in tiling.
 - Verifica: `tr '\0' '\n' < /proc/$(pgrep -xo brave)/environ | grep DBUS` e una
   `new Notification("Test")` dalla console di Brave deve comparire in mako.
+- Stile di `mako/config` allineato a waybar (petrolio scuro, accenti teal), icone
+  Papirus, font Adwaita Sans. Nel `format` i `%` letterali vanno scritti `%%`.
+- Modalità `dnd` (`invisible=1`): le notifiche arrivano ma non vengono mostrate.
 
 ## Blocco schermo
 
@@ -64,3 +67,5 @@ sudo pacman -S sway waybar mako fuzzel alacritty grim slurp wl-clipboard libnoti
 - `$mod+d` / `$mod+m` → fuzzel
 - `$mod+Shift+s` → screenshot di un'area (salvato in `~/Pictures/Screenshots`, path negli appunti)
 - `$mod+Escape` → lock
+- `$mod+n` → toggle "non disturbare" di mako (`makoctl mode -t dnd`)
+- `$mod+Shift+n` → chiude tutte le notifiche
